@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forma Studio — Innenarchitektur</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAFAF7;
+    --charcoal: #1C1C1A;
+    --stone: #8A8478;
+    --sand: #C9B99A;
+    --accent: #A0522D;
+    --accent-light: #D4956A;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(138,132,120,0.15);
+    transition: padding 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+
+  .nav-cta {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    background: var(--charcoal);
+    padding: 0.65rem 1.5rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 4rem;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; right: -1px;
+    width: 1px;
+    background: var(--sand);
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--charcoal);
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.75;
+    max-width: 36ch;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .btn-primary {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    background: var(--charcoal);
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent); }
+
+  .btn-secondary {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: none;
+    border-bottom: 1px solid var(--sand);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+
+  .hero-image {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    display: block;
+  }
+
+  .hero-image-placeholder {
+    width: 100%; height: 100%;
+    min-height: 600px;
+    background:
+      linear-gradient(135deg, #2A2A25 0%, #1C1C1A 40%, #3D3530 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,185,154,0.04) 60px, rgba(201,185,154,0.04) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,185,154,0.04) 60px, rgba(201,185,154,0.04) 61px);
+  }
+
+  .room-illustration {
+    position: relative;
+    width: 280px;
+    height: 220px;
+  }
+
+  .room-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: rgba(201,185,154,0.12);
+    border-top: 1px solid rgba(201,185,154,0.3);
+  }
+
+  .room-sofa {
+    position: absolute;
+    bottom: 55px; left: 30px;
+    width: 160px; height: 55px;
+    background: rgba(160,82,45,0.6);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .room-sofa::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: -15px;
+    width: 15px; height: 35px;
+    background: rgba(160,82,45,0.5);
+    border-radius: 3px 0 0 0;
+  }
+
+  .room-sofa::after {
+    content: '';
+    position: absolute;
+    top: 8px; right: -15px;
+    width: 15px; height: 35px;
+    background: rgba(160,82,45,0.5);
+    border-radius: 0 3px 0 0;
+  }
+
+  .room-table {
+    position: absolute;
+    bottom: 55px; left: 55px;
+    width: 100px; height: 8px;
+    background: rgba(201,185,154,0.4);
+  }
+
+  .room-table::after {
+    content: '';
+    position: absolute;
+    top: 8px; left: 10px; right: 10px;
+    height: 20px;
+    border-left: 4px solid rgba(201,185,154,0.3);
+    border-right: 4px solid rgba(201,185,154,0.3);
+  }
+
+  .room-plant {
+    position: absolute;
+    bottom: 55px; right: 20px;
+    width: 30px; height: 70px;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-end;
+  }
+
+  .room-plant-pot {
+    width: 22px; height: 20px;
+    background: rgba(160,82,45,0.4);
+    border-radius: 0 0 4px 4px;
+  }
+
+  .room-plant-stem {
+    width: 2px; height: 20px;
+    background: rgba(100,130,80,0.6);
+    margin-bottom: 0;
+  }
+
+  .room-lamp {
+    position: absolute;
+    top: 30px; right: 35px;
+    width: 2px; height: 80px;
+    background: rgba(201,185,154,0.3);
+  }
+
+  .room-lamp::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -20px;
+    width: 40px; height: 25px;
+    background: rgba(201,185,154,0.15);
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  }
+
+  .room-lamp::after {
+    content: '';
+    position: absolute;
+    top: -5px; left: -4px;
+    width: 10px; height: 10px;
+    background: rgba(201,185,154,0.5);
+    border-radius: 50%;
+    box-shadow: 0 0 20px 8px rgba(201,185,154,0.08);
+  }
+
+  .hero-caption {
+    position: absolute;
+    bottom: 2.5rem; left: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .hero-caption-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,185,154,0.5);
+  }
+
+  .hero-caption-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(201,185,154,0.85);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-end;
+  }
+
+  .stat { text-align: right; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(201,185,154,0.45);
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--charcoal);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-inner span {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sand);
+    opacity: 0.6;
+  }
+
+  .marquee-inner .dot {
+    color: var(--accent);
+    opacity: 1;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 4rem; }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    background: var(--cream);
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .about-value {
+    border-left: 2px solid var(--sand);
+    padding-left: 1rem;
+  }
+
+  .about-value h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
+  }
+
+  .about-value p {
+    font-size: 0.8rem;
+    color: var(--stone);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 480px;
+  }
+
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 85%;
+    background: linear-gradient(145deg, #2A2A25, #3D3530);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .about-img-main::after {
+    content: 'Foto';
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(201,185,154,0.3);
+  }
+
+  .about-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 50%;
+    background: var(--sand);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .about-img-accent::after {
+    content: 'Foto';
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(28,28,26,0.3);
+  }
+
+  .about-badge {
+    position: absolute;
+    top: 50%; right: 18%;
+    transform: translate(50%, -50%);
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    z-index: 2;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  .about-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .about-badge-text {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 0.3rem;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--warm-white); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--sand);
+  }
+
+  .service-card {
+    background: var(--warm-white);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s, color 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  .service-card:hover::after { width: 100%; }
+  .service-card:hover { background: var(--cream); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(138,132,120,0.15);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-icon {
+    width: 36px; height: 36px;
+    margin-bottom: 1.2rem;
+    opacity: 0.7;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.75;
+  }
+
+  /* ── PROJECTS ── */
+  .projects { background: var(--charcoal); padding: 6rem 4rem; }
+
+  .projects .section-tag { color: var(--sand); }
+  .projects .section-tag::before { background: var(--sand); }
+  .projects .section-title { color: var(--warm-white); }
+  .projects .section-title em { color: var(--accent-light); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5px;
+    margin-top: 3rem;
+    background: rgba(201,185,154,0.15);
+  }
+
+  .project-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .project-item:first-child {
+    grid-row: span 2;
+  }
+
+  .project-bg {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex; align-items: flex-end;
+    transition: transform 0.5s ease;
+    position: relative;
+  }
+
+  .project-item:first-child .project-bg { aspect-ratio: unset; height: 100%; min-height: 500px; }
+
+  .project-item:hover .project-bg { transform: scale(1.03); }
+
+  .proj-bg-1 { background: linear-gradient(160deg, #3D3530 0%, #2A1F18 100%); }
+  .proj-bg-2 { background: linear-gradient(160deg, #1E2A28 0%, #152018 100%); }
+  .proj-bg-3 { background: linear-gradient(160deg, #2A2235 0%, #1A1525 100%); }
+
+  .project-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem;
+  }
+
+  .project-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .project-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--warm-white);
+    line-height: 1.2;
+  }
+
+  .project-detail {
+    font-size: 0.75rem;
+    color: rgba(250,250,247,0.45);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── PROCESS ── */
+  .process { background: var(--cream); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem; left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--sand);
+  }
+
+  .process-step {
+    padding: 0 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-circle {
+    width: 4rem; height: 4rem;
+    border-radius: 50%;
+    border: 1px solid var(--sand);
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    transition: all 0.3s;
+  }
+
+  .process-step:hover .step-circle {
+    background: var(--accent);
+    color: var(--warm-white);
+    border-color: var(--accent);
+  }
+
+  .process-step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.6rem;
+  }
+
+  .process-step p {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--warm-white); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .testimonial-card {
+    border: 1px solid rgba(138,132,120,0.2);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .testimonial-card:hover { border-color: var(--sand); }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--sand);
+    opacity: 0.4;
+    position: absolute;
+    top: -0.5rem; left: 1.5rem;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .author-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--sand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .author-role {
+    font-size: 0.75rem;
+    color: var(--stone);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--charcoal);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .contact-left {
+    padding: 6rem 4rem;
+    background: var(--charcoal);
+  }
+
+  .contact-left .section-tag { color: var(--sand); }
+  .contact-left .section-tag::before { background: var(--sand); }
+  .contact-left .section-title { color: var(--warm-white); }
+  .contact-left .section-title em { color: var(--accent-light); }
+
+  .contact-info {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-info-item h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(201,185,154,0.4);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-info-item p, .contact-info-item a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--warm-white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-info-item a:hover { color: var(--accent-light); }
+
+  .contact-right {
+    background: var(--cream);
+    padding: 6rem 4rem;
+  }
+
+  .contact-right .section-tag { color: var(--accent); }
+  .contact-right .section-tag::before { background: var(--accent); }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--warm-white);
+    border: 1px solid rgba(138,132,120,0.25);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--charcoal);
+    color: var(--warm-white);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover { background: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111110;
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--warm-white);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(201,185,154,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--sand); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(201,185,154,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    .hero-left::after { display: none; }
+    .hero-right { min-height: 50vw; }
+    .hero-stats { display: none; }
+
+    .about { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    .about-visual { height: 280px; }
+
+    section { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-item:first-child { grid-row: auto; }
+    .project-item:first-child .project-bg { min-height: 300px; }
+
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .process-steps::before { display: none; }
+
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .contact-left, .contact-right { padding: 4rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+
+    footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; gap: 1.5rem; }
+    .footer-links { flex-wrap: wrap; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Forma<span>.</span>Studio</a>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#projekte">Projekte</a></li>
+    <li><a href="#prozess">Prozess</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-cta">Beratung anfragen</a>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left fade-up">
+    <div class="hero-tag">Innenarchitektur & Design</div>
+    <h1>Räume, die <em>bleiben</em></h1>
+    <p class="hero-desc">Wir gestalten Wohn- und Gewerberäume, die Charakter besitzen. Jedes Projekt entsteht aus dem Dialog zwischen Funktion, Ästhetik und Persönlichkeit.</p>
+    <div class="hero-actions">
+      <a href="#projekte" class="btn-primary">Projekte ansehen</a>
+      <a href="#kontakt" class="btn-secondary">Beratung anfragen</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-placeholder">
+      <div class="room-illustration">
+        <div class="room-lamp"></div>
+        <div class="room-sofa"></div>
+        <div class="room-table"></div>
+        <div class="room-plant">
+          <div class="room-plant-stem"></div>
+          <div class="room-plant-pot"></div>
+        </div>
+        <div class="room-floor"></div>
+      </div>
+    </div>
+    <div class="hero-caption">
+      <div class="hero-caption-label">Aktuelles Projekt</div>
+      <div class="hero-caption-title">Villa Seegarten, Zürich</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">140+</div>
+        <div class="stat-label">Projekte</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Jahre Erfahrung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>Wohndesign</span><span class="dot">·</span>
+    <span>Gewerberäume</span><span class="dot">·</span>
+    <span>Lichtplanung</span><span class="dot">·</span>
+    <span>Möbelauswahl</span><span class="dot">·</span>
+    <span>3D-Visualisierung</span><span class="dot">·</span>
+    <span>Projektleitung</span><span class="dot">·</span>
+    <span>Wohndesign</span><span class="dot">·</span>
+    <span>Gewerberäume</span><span class="dot">·</span>
+    <span>Lichtplanung</span><span class="dot">·</span>
+    <span>Möbelauswahl</span><span class="dot">·</span>
+    <span>3D-Visualisierung</span><span class="dot">·</span>
+    <span>Projektleitung</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="ueber-uns">
+  <div class="about-text fade-up">
+    <div class="section-tag">Über uns</div>
+    <h2 class="section-title">Design mit<br><em>Haltung</em></h2>
+    <p>Forma Studio wurde 2012 in Zürich gegründet. Wir glauben, dass gutes Innendesign nicht nur schön aussieht — es verändert, wie Menschen sich in ihren Räumen fühlen.</p>
+    <p>Unser Team aus Architekten, Designern und Handwerkern begleitet jedes Projekt von der ersten Skizze bis zur finalen Übergabe.</p>
+    <div class="about-values">
+      <div class="about-value">
+        <h4>Materialien</h4>
+        <p>Natürliche, nachhaltige Materialien im Fokus</p>
+      </div>
+      <div class="about-value">
+        <h4>Massarbeit</h4>
+        <p>Jedes Detail individuell auf Sie zugeschnitten</p>
+      </div>
+      <div class="about-value">
+        <h4>Transparenz</h4>
+        <p>Klare Kommunikation über Kosten & Zeitplan</p>
+      </div>
+      <div class="about-value">
+        <h4>Qualität</h4>
+        <p>Handwerkliche Exzellenz in jedem Schritt</p>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual fade-up">
+    <div class="about-img-main"></div>
+    <div class="about-img-accent"></div>
+    <div class="about-badge">
+      <div class="about-badge-num">12</div>
+      <div class="about-badge-text">Jahre Erfahrung</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="leistungen">
+  <div class="services-header fade-up">
+    <div>
+      <div class="section-tag">Leistungen</div>
+      <h2 class="section-title">Was wir <em>bieten</em></h2>
+    </div>
+    <a href="#kontakt" class="btn-secondary">Alle Leistungen</a>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>Wohnraumgestaltung</h3>
+      <p>Von der Küche bis zum Schlafzimmer — wir entwickeln Konzepte, die zu Ihrem Lebensstil passen. Vollständige Planung inklusive Möbel, Farben und Licht.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>Gewerbe & Büro</h3>
+      <p>Arbeitsumgebungen, die produktiv und repräsentativ sind. Wir gestalten Räume, die Ihre Marke widerspiegeln und Mitarbeitende inspirieren.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>3D-Visualisierung</h3>
+      <p>Sehen Sie Ihr Projekt bevor es entsteht. Realistische 3D-Renderings helfen Ihnen, Entscheidungen sicher zu treffen.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3>Lichtplanung</h3>
+      <p>Licht ist das wichtigste Gestaltungsmittel. Wir entwickeln maßgeschneiderte Lichtkonzepte für jede Tageszeit und jede Stimmung.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3>Möbelauswahl & Sourcing</h3>
+      <p>Wir kennen die besten Anbieter — von international bis lokal. Qualitätsmöbel, die zu Ihrem Budget und Stil passen.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <h3>Projektleitung</h3>
+      <p>Wir koordinieren Handwerker, Lieferanten und Termine. Sie müssen sich um nichts kümmern — wir behalten den Überblick.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projekte">
+  <div class="fade-up">
+    <div class="section-tag">Referenzen</div>
+    <h2 class="section-title">Ausgewählte <em>Projekte</em></h2>
+  </div>
+  <div class="projects-grid fade-up">
+    <div class="project-item">
+      <div class="project-bg proj-bg-1">
+        <div class="project-overlay">
+          <div class="project-label">Wohnhaus · Zürich</div>
+          <div class="project-name">Villa Seegarten</div>
+          <div class="project-detail">380 m² · Komplettrenovierung · 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="project-bg proj-bg-2">
+        <div class="project-overlay">
+          <div class="project-label">Büro · Basel</div>
+          <div class="project-name">Atelier Nord</div>
+          <div class="project-detail">220 m² · Neugestaltung · 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="project-bg proj-bg-3">
+        <div class="project-overlay">
+          <div class="project-label">Restaurant · Bern</div>
+          <div class="project-name">Casa Levante</div>
+          <div class="project-detail">140 m² · Konzept & Umsetzung · 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="prozess">
+  <div class="fade-up" style="text-align: center; max-width: 500px; margin: 0 auto 1rem;">
+    <div class="section-tag" style="justify-content: center;">Prozess</div>
+    <h2 class="section-title">Wie wir <em>arbeiten</em></h2>
+  </div>
+  <div class="process-steps fade-up">
+    <div class="process-step">
+      <div class="step-circle">1</div>
+      <h4>Erstgespräch</h4>
+      <p>Wir lernen Sie, Ihre Wünsche und Ihren Raum kennen. Kostenlos und unverbindlich.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">2</div>
+      <h4>Konzept</h4>
+      <p>Wir entwickeln ein individuelles Designkonzept mit Moodboard und ersten Skizzen.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">3</div>
+      <h4>Planung</h4>
+      <p>Detaillierte Planung, 3D-Visualisierungen, Materialauswahl und Kostenkalkulation.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-circle">4</div>
+      <h4>Umsetzung</h4>
+      <p>Wir koordinieren alle Gewerke und begleiten die Ausführung bis zur Übergabe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="fade-up" style="text-align: center; max-width: 500px; margin: 0 auto 1rem;">
+    <div class="section-tag" style="justify-content: center;">Stimmen</div>
+    <h2 class="section-title">Was Kunden <em>sagen</em></h2>
+  </div>
+  <div class="testimonials-grid fade-up">
+    <div class="testimonial-card">
+      <p class="testimonial-text">Forma Studio hat unsere Wohnung komplett verwandelt. Vom ersten Gespräch bis zur Übergabe war alles professionell und persönlich. Wir hätten nicht gedacht, dass unser Zuhause so schön werden kann.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SK</div>
+        <div>
+          <div class="author-name">Sandra & Klaus M.</div>
+          <div class="author-role">Privatwohnung, Zürich</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">Für unser neues Büro wollten wir ein modernes, aber warmes Ambiente. Das Team hat genau verstanden, was wir meinen — und es noch besser umgesetzt als wir es uns vorgestellt hatten.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">TH</div>
+        <div>
+          <div class="author-name">Thomas Huber</div>
+          <div class="author-role">CEO, Architektur AG Basel</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">Die Zusammenarbeit war unkompliziert und das Ergebnis begeistert uns täglich. Besonders die Lichtplanung hat den Raum komplett verändert. Sehr empfehlenswert.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">LB</div>
+        <div>
+          <div class="author-name">Laura Bernasconi</div>
+          <div class="author-role">Restaurant Casa Levante, Bern</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="contact-left fade-up">
+    <div class="section-tag">Kontakt</div>
+    <h2 class="section-title">Lassen Sie uns <em>sprechen</em></h2>
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <h4>Adresse</h4>
+        <p>Bahnhofstrasse 42, 8001 Zürich</p>
+      </div>
+      <div class="contact-info-item">
+        <h4>Telefon</h4>
+        <a href="tel:+41441234567">+41 44 123 45 67</a>
+      </div>
+      <div class="contact-info-item">
+        <h4>E-Mail</h4>
+        <a href="mailto:hallo@formastudio.ch">hallo@formastudio.ch</a>
+      </div>
+      <div class="contact-info-item">
+        <h4>Öffnungszeiten</h4>
+        <p>Mo–Fr, 09:00–18:00 Uhr</p>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right fade-up">
+    <div class="section-tag">Anfrage senden</div>
+    <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 2rem;">Kostenloses <em>Erstgespräch</em></h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Vorname</label>
+        <input type="text" placeholder="Maria">
+      </div>
+      <div class="form-group">
+        <label>Nachname</label>
+        <input type="text" placeholder="Muster">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>E-Mail</label>
+      <input type="email" placeholder="maria@beispiel.ch">
+    </div>
+    <div class="form-group">
+      <label>Art des Projekts</label>
+      <select>
+        <option>Wohnraumgestaltung</option>
+        <option>Büro / Gewerbe</option>
+        <option>Restaurant / Hotel</option>
+        <option>Anderes</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Nachricht</label>
+      <textarea placeholder="Erzählen Sie uns von Ihrem Projekt..."></textarea>
+    </div>
+    <button class="submit-btn">Anfrage absenden</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Forma<span>.</span>Studio</div>
+  <ul class="footer-links">
+    <li><a href="#">Impressum</a></li>
+    <li><a href="#">Datenschutz</a></li>
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">LinkedIn</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Forma Studio GmbH</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function toggleMenu(el) {
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
